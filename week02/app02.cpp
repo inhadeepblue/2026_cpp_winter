@@ -26,10 +26,16 @@ Pokemon charizard(200);
 int main() {
 	Pokemon pikachu(90); // stack memory
 	test();
+	Pokemon* pBulbasaur = new Pokemon(95);  // heap memory
+
 	Pokemon squirtle(110); // stack memory
 	cout << squirtle.hp << '\n';	
 	cout << charizard.hp << '\n';
+	cout << pBulbasaur->hp << '\n';
 	cout << pikachu.hp << '\n';
+
+	delete pBulbasaur;  // free heap memory
+	pBulbasaur = nullptr;
 
 	return 0;
 }
