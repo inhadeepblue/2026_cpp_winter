@@ -19,6 +19,8 @@ public:
 
 void test() {
 	Pokemon mu(100); // stack memory
+	Pokemon* pRaichu = new Pokemon(120);
+	cout << pRaichu->hp << '\n';
 }
 
 Pokemon charizard(200);
