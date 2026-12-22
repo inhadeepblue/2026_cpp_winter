@@ -7,8 +7,8 @@ public:
 	Pokemon() {
 		hp = 1;
 	}
-	Pokemon(int hp) {
-		hp = hp;
+	Pokemon(int hp): hp(hp) {
+		//this->hp = hp;
 	}
 };
 
