@@ -17,17 +17,22 @@ public:
 	}
 };
 
-void test() {
+Pokemon* test() {
 	Pokemon mu(100); // stack memory
 	Pokemon* pRaichu = new Pokemon(120);
-	cout << pRaichu->hp << '\n';
+	cout << pRaichu->hp << '\n';  
+	return pRaichu;
 }
 
 Pokemon charizard(200);
 
 int main() {
 	Pokemon pikachu(90); // stack memory
-	test();
+	Pokemon* pRaichu2 = test();
+	cout << pRaichu2->hp << '\n';
+	delete pRaichu2;
+	pRaichu2 = nullptr;
+
 	Pokemon* pBulbasaur = new Pokemon(95);  // heap memory
 
 	Pokemon squirtle(110); // stack memory
