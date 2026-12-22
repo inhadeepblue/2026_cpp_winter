@@ -17,13 +17,18 @@ public:
 	}
 };
 
+void test() {
+	Pokemon mu(100); // stack memory
+}
+
+Pokemon charizard(200);
+
 int main() {
 	Pokemon pikachu(90); // stack memory
-	{
-		Pokemon squirtle(110); // stack memory
-		cout << squirtle.hp << '\n';
-	}
-	// cout << squirtle.hp << '\n'  // out of scope
+	test();
+	Pokemon squirtle(110); // stack memory
+	cout << squirtle.hp << '\n';	
+	cout << charizard.hp << '\n';
 	cout << pikachu.hp << '\n';
 
 	return 0;
