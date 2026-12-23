@@ -9,8 +9,9 @@ private:
     //mutable int hp;
     int hp;
 public:
-    void setHp(int hp) {
+    void set(int hp, string name) {
         this->hp = hp;
+        this->name = name;
     }
     int getHP() const {
         // hp = 100;
@@ -39,6 +40,10 @@ public:
     void attack(int point) {
         cout << point << "만 볼트 전기 공격~\n";
     }
+    void set(int hp, string name, int electricDamage) {
+        Pokemon::set(hp, name);  // delegation
+        this->electricDamage = electricDamage;
+    }
 };
 
 
@@ -64,12 +69,12 @@ int main()
     squirtle.attack();
 
     Pokemon pokemon;
-    pokemon.setHp(1);
+    pokemon.set(1, "unnamed");
     cout << pokemon.getHP() << '\n';
 
     Pikachu pikachu;
-    pikachu.setHp(100);
-    pikachu.setElectricDamage(70);
+    pikachu.set(100, "피카츄", 15);
+    //pikachu.setElectricDamage(70);
     cout << pikachu.getHP() << endl;
     cout << pikachu.getElectricDamage() << '\n';
     pikachu.attack();
