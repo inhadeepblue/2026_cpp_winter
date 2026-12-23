@@ -16,8 +16,10 @@ public:
         // hp = 100;
         return hp;
     }
+    void attack() {
+        cout << "공격!\n";
+    }
 };
-
 
 class Pikachu : public Pokemon  // public inheritance
 {
@@ -35,14 +37,16 @@ public:
 
 int main()
 {
-    Pokemon Pokemon;
-    Pokemon.setHp(1);
-    cout << Pokemon.getHP() << '\n';
+    Pokemon pokemon;
+    pokemon.setHp(1);
+    cout << pokemon.getHP() << '\n';
 
-    Pikachu Pikachu;
-    Pikachu.setHp(100);
-    Pikachu.setElectricDamage(70);
-    cout << Pikachu.getHP() << endl;
-    cout << Pikachu.getElectricDamage() << '\n';
+    Pikachu pikachu;
+    pikachu.setHp(100);
+    pikachu.setElectricDamage(70);
+    cout << pikachu.getHP() << endl;
+    cout << pikachu.getElectricDamage() << '\n';
+    pikachu.attack();
+    
     return 0;
 }
