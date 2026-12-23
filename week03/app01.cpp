@@ -33,10 +33,33 @@ public:
     double getElectricDamage() const {
         return electricDamage;
     }
+    void attack() {
+        cout << "전기 공격!\n";
+    }
 };
 
+
+class Squirtle : public Pokemon  // public inheritance
+{
+private:
+    int hydroDamage;
+public:
+    void setHydroDamage(int hydroDamage) {
+        this->hydroDamage = hydroDamage;
+        assert(hydroDamage >= 0 && hydroDamage <= 100);
+    }
+    double getHydroDamage() const {
+        return hydroDamage;
+    }
+    void attack() {
+        cout << "물대포 공격!\n";
+    }
+};
 int main()
 {
+    Squirtle squirtle;
+    squirtle.attack();
+
     Pokemon pokemon;
     pokemon.setHp(1);
     cout << pokemon.getHP() << '\n';
