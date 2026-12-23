@@ -36,6 +36,9 @@ public:
     void attack() {
         cout << "전기 공격!\n";
     }
+    void attack(int point) {
+        cout << point << "만 볼트 전기 공격~\n";
+    }
 };
 
 
@@ -70,6 +73,7 @@ int main()
     cout << pikachu.getHP() << endl;
     cout << pikachu.getElectricDamage() << '\n';
     pikachu.attack();
+    pikachu.attack(100);
     
     return 0;
 }
