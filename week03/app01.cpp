@@ -9,6 +9,10 @@ private:
     //mutable int hp;
     int hp;
 public:
+    Pokemon() : hp(1), name("unnamed")  {
+    }
+    Pokemon(int hp, string name) : hp(hp), name(name) {
+    }
     void set(int hp, string name) {
         this->hp = hp;
         this->name = name;
@@ -21,12 +25,18 @@ public:
         cout << "공격!\n";
     }
 };
-
 class Pikachu : public Pokemon  // public inheritance
 {
 private:
     int electricDamage;
 public:
+    Pikachu() : Pokemon(), electricDamage(1){  // invocation
+
+    }
+    Pikachu(int hp, string name, int electricDamage) 
+        : Pokemon(hp, name), electricDamage(electricDamage){  // invocation
+
+    }
     void setElectricDamage(int electricDamage) {
         this->electricDamage = electricDamage;
         assert(electricDamage >= 0 && electricDamage <= 100);
@@ -45,8 +55,6 @@ public:
         this->electricDamage = electricDamage;
     }
 };
-
-
 class Squirtle : public Pokemon  // public inheritance
 {
 private:
@@ -65,15 +73,13 @@ public:
 };
 int main()
 {
-    Squirtle squirtle;
-    squirtle.attack();
-
     Pokemon pokemon;
     pokemon.set(1, "unnamed");
     cout << pokemon.getHP() << '\n';
 
+    //Pikachu pikachu(100, "피카츄", 15);
     Pikachu pikachu;
-    pikachu.set(100, "피카츄", 15);
+    //pikachu.set(100, "피카츄", 15);
     //pikachu.setElectricDamage(70);
     cout << pikachu.getHP() << endl;
     cout << pikachu.getElectricDamage() << '\n';
