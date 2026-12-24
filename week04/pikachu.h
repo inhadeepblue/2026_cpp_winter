@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include <string>
 #include "pokemon.h"
-#include "squirtle.h"
 
 class Pikachu : public Pokemon
 {
@@ -16,6 +15,6 @@ public:
     void setElectricDamage(int electricDamage);
     double getElectricDamage() const;
     void attack();
-    void attack(int point, Squirtle enemy);
+    void attack(int point, const Pokemon& enemy);
     void set(int hp, std::string name, int electricDamage);
 };

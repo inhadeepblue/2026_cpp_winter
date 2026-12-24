@@ -28,7 +28,7 @@ void Pikachu::attack() {
     cout << "전기 공격!\n";
 }
 
-void Pikachu::attack(int point, Squirtle enemy) {
+void Pikachu::attack(int point, const Pokemon& enemy) {
     cout << this->getName() << "가(이) " << enemy.getName() << "에게 " << point << "만 볼트 전기 공격~\n";
 }
 
