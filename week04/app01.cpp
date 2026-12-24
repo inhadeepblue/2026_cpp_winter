@@ -13,6 +13,8 @@ public:
     }
     Pokemon(int hp, string name) : hp(hp), name(name) {
     }
+    Pokemon(const Pokemon& pokemon) : hp(pokemon.hp), name(pokemon.name) {
+    }
     void set(int hp, string name) {
         this->hp = hp;
         this->name = name;
@@ -41,8 +43,12 @@ public:
 
     }
     // copy constructor
-    Pikachu(const Pikachu& pikachu): Pokemon(pikachu.getHP(), pikachu.getName()), electricDamage(pikachu.electricDamage){
-        
+    //Pikachu(const Pikachu& pikachu): Pokemon(pikachu.getHP(), pikachu.getName()), electricDamage(pikachu.electricDamage){
+    //    
+    //}
+
+    Pikachu(const Pikachu& pikachu) : Pokemon(pikachu), electricDamage(pikachu.electricDamage) {
+
     }
     void setElectricDamage(int electricDamage) {
         this->electricDamage = electricDamage;
@@ -84,18 +90,18 @@ int main()
     pokemon.set(1, "unnamed");
     cout << pokemon.getHP() << '\n';
 
-    Pikachu pikachu(100, "피카츄", 15);
-    //Pikachu pikachu;
-    Pikachu pikachu2(pikachu); // copy constructor
+    Pikachu pikachu1(100, "피카츄", 15);
+    //Pikachu pikachu1;
+    Pikachu pikachu2(pikachu1); // copy constructor
     cout << pikachu2.getName() << endl;
     cout << pikachu2.getHP() << endl;
     cout << pikachu2.getElectricDamage() << '\n';
     //pikachu.set(100, "피카츄", 15);
     //pikachu.setElectricDamage(70);
-    cout << pikachu.getHP() << endl;
-    cout << pikachu.getElectricDamage() << '\n';
-    pikachu.attack();
-    pikachu.attack(100);
+    cout << pikachu1.getHP() << endl;
+    cout << pikachu1.getElectricDamage() << '\n';
+    pikachu1.attack();
+    pikachu1.attack(100);
 
     return 0;
 }
