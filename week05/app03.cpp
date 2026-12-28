@@ -5,17 +5,27 @@ using namespace std;
 class Pokemon
 {
 public:
-	virtual void attack() const { cout << "공격!" << endl; }
+	Pokemon(){
+		cout << this << " Pokemon Default Constructor\n";
+	}
+	~Pokemon() {
+		cout << this << " Pokemon Destructor!\n";
+	}
+	virtual void attack() const { cout << "Attack!" << endl; }
 };
 class Pikachu : public Pokemon
 {
 public:
-	void attack() const { cout << "전기 공격!" << endl; }
+	Pikachu() {
+		cout << this << " Pikachu Default Constructor\n";
+	}
+	~Pikachu() {
+		cout << this << " Pikachu Destructor!\n";
+	}
+	void attack() const { cout << "Electric Attack~" << endl; }
 };
 int main()
 {
-	//Pokemon* ptr;
-	//ptr = new Pokemon();
 	Pokemon* ptr = new Pokemon();
 	ptr->attack();
 	delete ptr;
