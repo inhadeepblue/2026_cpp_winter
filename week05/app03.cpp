@@ -5,7 +5,7 @@ using namespace std;
 class Pokemon
 {
 public:
-	void attack() const { cout << "공격!" << endl; }
+	virtual void attack() const { cout << "공격!" << endl; }
 };
 class Pikachu : public Pokemon
 {
