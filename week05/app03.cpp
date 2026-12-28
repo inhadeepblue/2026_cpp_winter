@@ -8,7 +8,7 @@ public:
 	Pokemon(){
 		cout << this << " Pokemon Default Constructor\n";
 	}
-	~Pokemon() {
+	virtual ~Pokemon() {
 		cout << this << " Pokemon Destructor!\n";
 	}
 	virtual void attack() const { cout << "Attack!" << endl; }
