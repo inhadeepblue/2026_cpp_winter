@@ -23,10 +23,15 @@ public:
 
 int main()
 {
-	Animal* pAnimal = new Dog();
+	Animal* pAnimal = new Dog();  // upcasting
 	pAnimal->makeSound();
-	delete pAnimal;
-	pAnimal = nullptr;
+	//delete pAnimal;
+	//pAnimal = nullptr;
+
+	Dog* pDog = (Dog*)pAnimal;  // downcasting, c style (dangerous)
+	pAnimal->makeSound();
+	delete pDog;
+	pDog = nullptr;
 	
 	return 0;
 }
