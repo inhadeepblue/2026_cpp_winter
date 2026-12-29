@@ -29,8 +29,8 @@ int main()
 	//pAnimal = nullptr;
 
 	//Dog* pDog = (Dog*)pAnimal;  // downcasting, c style (dangerous)
-	Cat* pCat = (Cat*)pAnimal;  // critical issue
-	pAnimal->makeSound();
+	Cat* pCat = (Cat*)pAnimal;  // critical issue, 가져오면 안될 메모리 번지 주소를 가져옴
+	pCat->makeSound();
 	delete pCat;
 	pCat = nullptr;
 	
