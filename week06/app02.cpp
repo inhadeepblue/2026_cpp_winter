@@ -30,12 +30,13 @@ int main()
 
 	//Dog* pDog = (Dog*)pAnimal;  // downcasting, c style (dangerous)
 	//Cat* pCat = (Cat*)pAnimal;  // critical issue, 가져오면 안될 메모리 번지 주소를 가져옴
-	Cat* pCat = dynamic_cast<Cat*>(pAnimal); // null 리턴
+	//Cat* pCat = dynamic_cast<Cat*>(pAnimal); // nullptr 리턴
+	Dog* pDog = dynamic_cast<Dog*>(pAnimal); // 원본 객체의 메모리주소를 가져옴
 	cout << pAnimal << '\n';
-	cout << pCat << '\n';
-	pCat->makeSound();
-	delete pCat;
-	pCat = nullptr;
+	cout << pDog << '\n';
+	pDog->makeSound();
+	delete pDog;
+	pDog = nullptr;
 	
 	return 0;
 }
