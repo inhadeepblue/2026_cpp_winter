@@ -25,11 +25,23 @@ public:
 	}
 	void attack() const override { cout << "Electric Attack~" << endl; }
 };
+class Squirtle : public Pokemon
+{
+public:
+	Squirtle() {
+		cout << this << " Squirtle Default Constructor\n";
+	}
+	~Squirtle() {
+		cout << this << " Squirtle Destructor!\n";
+	}
+	void attack() const override { cout << "Hydro Attack~" << endl; }
+};
 int main()
 {
 	Pokemon* pokemons[3];
 	pokemons[0] = new Pikachu();
 	//pokemons[1] = new Pokemon();  // error! abstract class issue
+	pokemons[1] = new Squirtle();
 	pokemons[2] = new Pikachu();
 
 	for (int i = 0; i < 3; i++)
