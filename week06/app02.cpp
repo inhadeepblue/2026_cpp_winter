@@ -28,10 +28,11 @@ int main()
 	//delete pAnimal;
 	//pAnimal = nullptr;
 
-	Dog* pDog = (Dog*)pAnimal;  // downcasting, c style (dangerous)
+	//Dog* pDog = (Dog*)pAnimal;  // downcasting, c style (dangerous)
+	Cat* pCat = (Cat*)pAnimal;  // critical issue
 	pAnimal->makeSound();
-	delete pDog;
-	pDog = nullptr;
+	delete pCat;
+	pCat = nullptr;
 	
 	return 0;
 }
