@@ -35,7 +35,7 @@ int main()
 		pokemons[i]->attack();
 
 	for (int i = 0; i < 3; i++) {
-		delete pokemons[i];		
+		delete pokemons[i];
 		pokemons[i] = nullptr;
 	}
 
