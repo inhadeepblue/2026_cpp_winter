@@ -37,6 +37,7 @@ int main()
 	pDog->makeSound();
 	delete pDog;
 	pDog = nullptr;
+	pAnimal = nullptr;
 	
 	return 0;
 }
